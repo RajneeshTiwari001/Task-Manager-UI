@@ -1,0 +1,212 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: #1e293b;
+    width: 240px;
+    color: white;
+    padding: 24px;
+
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 24px;
+
+}
+
+.sidebar a {
+    color: #CBD5E1;
+    text-decoration: none;
+    display: block;
+    border-radius: 8px;
+    padding: 12px 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar a:hover {
+    background-color: #334155;
+    color: white;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 32px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+}
+
+.header h1 {
+    color: #0F172A;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.profile {
+    width: 42px;
+    height: 42px;
+    background-color: #6366F1;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
+    row-gap: 12px;
+    
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 10px;
+}
+
+.recent-tasks h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 16px;
+
+}
+
+.task-item {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+}
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.completed {
+    background-color: #dcfce7;
+    color: #166534;
+
+}
+.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.progress {
+    background-color: #dbeafe;
+    color:#1e40af;
+
+}
+.task-item h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.task-item:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+}
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .sidebar a {
+        padding: 10px 6px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .main-content {
+        padding: 20px 16px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .card {
+        padding: 14px 16px;
+        gap: 6px;
+    }
+
+    .card p {
+        margin-top: 0;
+        font-size: 24px;
+    }
+
+    .recent-tasks h2 {
+        margin-bottom: 14px;
+    }
+
+    .task-item {
+        padding: 14px;
+    }
+}
