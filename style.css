@@ -80,6 +80,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
     column-gap: 20px;
     row-gap: 12px;
+    margin-bottom: 28px;
     
 }
 
@@ -91,7 +92,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.07);
 }
+
 
 .card h3 {
     font-size: 14px;
@@ -103,7 +106,7 @@ body {
     font-size: 28px;
     font-weight: 700;
     color: #0f172a;
-    margin-top: 10px;
+    
 }
 
 .recent-tasks h2 {
@@ -122,7 +125,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.10);
 
 }
 .status {
@@ -154,8 +158,9 @@ body {
     color: #1e293b;
 }
 .task-item:hover {
-    border-color: #CBD5E1;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    border-color: #94a3b8;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.15);
+    transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {
