@@ -1,17 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <div class="dashboard">
+
+        <!-- Sidebar -->
         <aside class="sidebar">
             <h2>TaskFlow</h2>
+
             <nav aria-label="Main navigation">
                 <ul>
                     <li><a href="#">Dashboard</a></li>
@@ -21,51 +25,87 @@
                 </ul>
             </nav>
         </aside>
+
+        <!-- Main Content -->
         <main class="main-content">
+
+            <!-- Dashboard Header -->
             <header class="header">
                 <h1>My Dashboard</h1>
-                <div class="profile">
-                    R
-                </div>
+                <div class="profile">R</div>
             </header>
+
+            <!-- Summary Cards -->
             <section class="summary-cards">
+
                 <div class="card">
                     <h3>Total Tasks</h3>
                     <p>12</p>
                 </div>
+
                 <div class="card">
                     <h3>Pending Tasks</h3>
                     <p>5</p>
                 </div>
+
                 <div class="card">
                     <h3>Completed Tasks</h3>
                     <p>7</p>
                 </div>
+
             </section>
-            
+
+            <!-- Recent Tasks -->
             <section class="recent-tasks">
-                <h2>Recent Tasks</h2>
+
+                <div class="recent-tasks-header">
+                    <h2>Recent Tasks</h2>
+
+                    <button class="add-task-btn" type="button">
+                        + Add New Task
+                    </button>
+                </div>
+
+                <!-- Task Form -->
+                <div class="task-form">
+
+                    <input
+                        type="text"
+                        id="task-input"
+                        placeholder="Enter your task..."
+                    >
+
+                    <select id="task-status">
+                        <option value="pending">Pending</option>
+                        <option value="progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <button type="button" id="save-task-btn">
+                        Save Task
+                    </button>
+
+                </div>
+
+                <!-- Existing Tasks -->
                 <div class="task-item">
                     <h3>Complete HTML & CSS</h3>
                     <p class="status completed">Completed</p>
                 </div>
+
                 <div class="task-item">
                     <h3>Build TaskFlow Dashboard</h3>
                     <p class="status pending">Pending</p>
                 </div>
+
                 <div class="task-item">
                     <h3>Practice JavaScript</h3>
                     <p class="status progress">In Progress</p>
                 </div>
 
-
             </section>
 
         </main>
-
     </div>
-
-
 </body>
-
 </html>
