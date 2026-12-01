@@ -67,7 +67,7 @@
                 </div>
 
                 <!-- Task Form -->
-                <div class="task-form">
+                <form class="task-form" id="task-form">
 
                     <input
                         type="text"
@@ -81,13 +81,14 @@
                         <option value="completed">Completed</option>
                     </select>
 
-                    <button type="button" id="save-task-btn">
+                    <button type="submit" id="save-task-btn">
                         Save Task
                     </button>
 
-                </div>
+                </form>
 
                 <!-- Existing Tasks -->
+                <div id ="task-list">
                 <div class="task-item">
                     <h3>Complete HTML & CSS</h3>
                     <p class="status completed">Completed</p>
@@ -101,6 +102,7 @@
                 <div class="task-item">
                     <h3>Practice JavaScript</h3>
                     <p class="status progress">In Progress</p>
+                </div>
                 </div>
 
             </section>
