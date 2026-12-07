@@ -2,26 +2,61 @@ let form = document.getElementById("task-form");
 let input = document.getElementById("task-input");
 let taskList = document.getElementById("task-list");
 let taskStatus = document.getElementById("task-status");
+let addTaskButton = document.querySelector(".add-task-btn");
+let tasks = [
+  { id: 1, title: "Complete HTML & CSS", status: "completed" },
+  { id: 2, title: "Build TaskFlow Dashboard", status: "pending" },
+  { id: 3, title: "Practice JavaScript", status: "progress" },
+];
+console.log(tasks);
+function renderTasks() {
+  taskList.innerHTML = "";
+
+  tasks.forEach((task) => {
+    let taskItem = document.createElement("div");
+    taskItem.classList.add("task-item");
+
+    let taskTitle = document.createElement("h3");
+    taskTitle.textContent = task.title;
+    taskItem.appendChild(taskTitle);
+
+    let taskBadge = document.createElement("p");
+    taskBadge.classList.add("status", task.status);
+
+    if (task.status === "pending") {
+      taskBadge.textContent = "Pending";
+    } else if (task.status === "progress") {
+      taskBadge.textContent = "In Progress";
+    } else if (task.status === "completed") {
+      taskBadge.textContent = "Completed";
+    }
+    taskItem.appendChild(taskBadge);
+
+    taskList.appendChild(taskItem);
+  });
+}
+
+renderTasks();
 form.addEventListener("submit", (event) => {
-   event.preventDefault();
+  event.preventDefault();
   let taskText = input.value.trim();
   if (taskText === "") {
     return;
   }
 
   let status = taskStatus.value;
-  console.log(taskText, status);
-  let taskItem = document.createElement("div");
-  taskItem.classList.add("task-item");
-  let taskTitle = document.createElement("h3");
-  taskTitle.textContent = taskText;
-  taskItem.appendChild(taskTitle);
-  let taskBadge = document.createElement("p");
-  taskBadge.classList.add("status", status);
-  taskBadge.textContent = status;
-  taskItem.appendChild(taskBadge);
 
-  taskList.appendChild(taskItem);
+  let newTask = {
+    id: Date.now(),
+    title: taskText,
+    status: status,
+  };
+
+  tasks.push(newTask);
+  renderTasks();
 
   input.value = "";
+});
+addTaskButton.addEventListener("click", () => {
+  form.classList.toggle("hidden");
 });

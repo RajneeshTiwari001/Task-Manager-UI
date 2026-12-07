@@ -303,3 +303,7 @@ body {
         padding: 14px;
     }
 }
+
+.hidden {
+    display : none;
+}
