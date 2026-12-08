@@ -3,12 +3,17 @@ let input = document.getElementById("task-input");
 let taskList = document.getElementById("task-list");
 let taskStatus = document.getElementById("task-status");
 let addTaskButton = document.querySelector(".add-task-btn");
+
+let totalTasksEl = document.getElementById("total-tasks");
+let pendingTasksEl = document.getElementById("pending-tasks");
+let completedTasksEl = document.getElementById("completed-tasks");
+
 let tasks = [
   { id: 1, title: "Complete HTML & CSS", status: "completed" },
   { id: 2, title: "Build TaskFlow Dashboard", status: "pending" },
   { id: 3, title: "Practice JavaScript", status: "progress" },
 ];
-console.log(tasks);
+
 function renderTasks() {
   taskList.innerHTML = "";
 
@@ -34,9 +39,28 @@ function renderTasks() {
 
     taskList.appendChild(taskItem);
   });
+
+  updateStats();
 }
 
-renderTasks();
+function updateStats() {
+  let total = tasks.length;
+
+  let pendingTasks = tasks.filter((task) => {
+    return task.status === "pending";
+  });
+  let pending = pendingTasks.length;
+
+  let completedTasks = tasks.filter((task) => {
+    return task.status === "completed";
+  });
+  let completed = completedTasks.length;
+
+  totalTasksEl.textContent = total;
+  pendingTasksEl.textContent = pending;
+  completedTasksEl.textContent = completed;
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   let taskText = input.value.trim();
@@ -57,6 +81,9 @@ form.addEventListener("submit", (event) => {
 
   input.value = "";
 });
+
 addTaskButton.addEventListener("click", () => {
   form.classList.toggle("hidden");
 });
+
+renderTasks();
