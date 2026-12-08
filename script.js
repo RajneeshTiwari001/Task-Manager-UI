@@ -6,6 +6,7 @@ let addTaskButton = document.querySelector(".add-task-btn");
 
 let totalTasksEl = document.getElementById("total-tasks");
 let pendingTasksEl = document.getElementById("pending-tasks");
+let progressTasksEl = document.getElementById("progress-tasks");
 let completedTasksEl = document.getElementById("completed-tasks");
 
 let tasks = [
@@ -51,6 +52,11 @@ function updateStats() {
   });
   let pending = pendingTasks.length;
 
+  let progressTasks = tasks.filter((task) => {
+    return task.status === "progress";
+  });
+  let progress = progressTasks.length;
+
   let completedTasks = tasks.filter((task) => {
     return task.status === "completed";
   });
@@ -58,6 +64,7 @@ function updateStats() {
 
   totalTasksEl.textContent = total;
   pendingTasksEl.textContent = pending;
+  progressTasksEl.textContent = progress;
   completedTasksEl.textContent = completed;
 }
 

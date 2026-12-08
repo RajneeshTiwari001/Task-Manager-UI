@@ -1,100 +1,88 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaskFlow</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>TaskFlow</h2>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2>TaskFlow</h2>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">My Tasks</a></li>
+            <li><a href="#">Completed</a></li>
+            <li><a href="#">Settings</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-            <nav aria-label="Main navigation">
-                <ul>
-                    <li><a href="#">Dashboard</a></li>
-                    <li><a href="#">My Tasks</a></li>
-                    <li><a href="#">Completed</a></li>
-                    <li><a href="#">Settings</a></li>
-                </ul>
-            </nav>
-        </aside>
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard Header -->
+        <header class="header">
+          <h1>My Dashboard</h1>
+          <div class="profile">R</div>
+        </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+          <div class="card">
+            <h3>Total Tasks</h3>
+            <p id="total-tasks">0</p>
+          </div>
 
-            <!-- Dashboard Header -->
-            <header class="header">
-                <h1>My Dashboard</h1>
-                <div class="profile">R</div>
-            </header>
+          <div class="card">
+            <h3>Pending Tasks</h3>
+            <p id="pending-tasks">0</p>
+          </div>
 
-            <!-- Summary Cards -->
-            <section class="summary-cards">
+          <div class="card">
+            <h3>Completed Tasks</h3>
+            <p id="completed-tasks">0</p>
+          </div>
+          <div class="card">
+            <h3>In Progress</h3>
+            <p id="progress-tasks">0</p>
+          </div>
+        </section>
 
-                <div class="card">
-                    <h3>Total Tasks</h3>
-                    <p id ="total-tasks">0</p>
-                </div>
+        <!-- Recent Tasks -->
+        <section class="recent-tasks">
+          <div class="recent-tasks-header">
+            <h2>Recent Tasks</h2>
 
-                <div class="card">
-                    <h3>Pending Tasks</h3>
-                    <p id = "pending-tasks">0</p>
-                </div>
+            <button class="add-task-btn" type="button">+ Add New Task</button>
+          </div>
 
-                <div class="card">
-                    <h3>Completed Tasks</h3>
-                    <p id = "completed-tasks">0</p>
-                </div>
+          <!-- Task Form -->
+          <form class="task-form" id="task-form">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Enter your task..."
+            />
 
-            </section>
+            <select id="task-status">
+              <option value="pending">Pending</option>
+              <option value="progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
 
-            <!-- Recent Tasks -->
-            <section class="recent-tasks">
+            <button type="submit" id="save-task-btn">Save Task</button>
+          </form>
 
-                <div class="recent-tasks-header">
-                    <h2>Recent Tasks</h2>
-
-                    <button class="add-task-btn" type="button">
-                        + Add New Task
-                    </button>
-                </div>
-
-                <!-- Task Form -->
-                <form class="task-form" id="task-form">
-
-                    <input
-                        type="text"
-                        id="task-input"
-                        placeholder="Enter your task..."
-                    >
-
-                    <select id="task-status">
-                        <option value="pending">Pending</option>
-                        <option value="progress">In Progress</option>
-                        <option value="completed">Completed</option>
-                    </select>
-
-                    <button type="submit" id="save-task-btn">
-                        Save Task
-                    </button>
-
-                </form>
-
-                <!-- Existing Tasks -->
-                <div id ="task-list">
-                    
-                </div>
-
-            </section>
-
-        </main>
+          <!-- Existing Tasks -->
+          <div id="task-list"></div>
+        </section>
+      </main>
     </div>
-</body>
+  </body>
 </html>
