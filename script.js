@@ -26,6 +26,9 @@ function renderTasks() {
     taskTitle.textContent = task.title;
     taskItem.appendChild(taskTitle);
 
+    let taskActions = document.createElement("div");
+    taskActions.classList.add("task-actions");
+
     let taskBadge = document.createElement("p");
     taskBadge.classList.add("status", task.status);
 
@@ -36,7 +39,21 @@ function renderTasks() {
     } else if (task.status === "completed") {
       taskBadge.textContent = "Completed";
     }
-    taskItem.appendChild(taskBadge);
+
+    taskBadge.addEventListener("click", () => {
+      toggleStatus(task.id);
+    });
+    taskActions.appendChild(taskBadge);
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.addEventListener("click", () => {
+      deleteTask(task.id);
+    });
+
+    taskActions.appendChild(deleteBtn);
+    taskItem.appendChild(taskActions);
 
     taskList.appendChild(taskItem);
   });
@@ -66,6 +83,30 @@ function updateStats() {
   pendingTasksEl.textContent = pending;
   progressTasksEl.textContent = progress;
   completedTasksEl.textContent = completed;
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter((task) => {
+    return task.id !== id;
+  });
+
+  renderTasks();
+}
+
+function toggleStatus(id) {
+  let targetTask = tasks.find((task) => {
+    return task.id === id;
+  });
+
+  if (targetTask.status === "pending") {
+    targetTask.status = "progress";
+  } else if (targetTask.status === "progress") {
+    targetTask.status = "completed";
+  } else if (targetTask.status === "completed") {
+    targetTask.status = "pending";
+  }
+
+  renderTasks();
 }
 
 form.addEventListener("submit", (event) => {
