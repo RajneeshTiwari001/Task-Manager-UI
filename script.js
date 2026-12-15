@@ -9,11 +9,18 @@ let pendingTasksEl = document.getElementById("pending-tasks");
 let progressTasksEl = document.getElementById("progress-tasks");
 let completedTasksEl = document.getElementById("completed-tasks");
 
-let tasks = [
+let savedTasks = localStorage.getItem("tasks");
+let tasks = [];
+if (savedTasks) {
+  tasks = JSON.parse(savedTasks);
+}else{
+
+tasks = [
   { id: 1, title: "Complete HTML & CSS", status: "completed" },
   { id: 2, title: "Build TaskFlow Dashboard", status: "pending" },
   { id: 3, title: "Practice JavaScript", status: "progress" },
 ];
+}
 
 function renderTasks() {
   taskList.innerHTML = "";
@@ -89,6 +96,7 @@ function deleteTask(id) {
   tasks = tasks.filter((task) => {
     return task.id !== id;
   });
+  saveTasks();
 
   renderTasks();
 }
@@ -105,8 +113,12 @@ function toggleStatus(id) {
   } else if (targetTask.status === "completed") {
     targetTask.status = "pending";
   }
-
+  saveTasks();
   renderTasks();
+}
+function saveTasks(){
+  localStorage.setItem("tasks" , JSON.stringify(tasks));
+
 }
 
 form.addEventListener("submit", (event) => {
@@ -125,7 +137,9 @@ form.addEventListener("submit", (event) => {
   };
 
   tasks.push(newTask);
+  saveTasks();
   renderTasks();
+
 
   input.value = "";
 });
