@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaskFlow</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="polish.css" />
     <script src="script.js" defer></script>
   </head>
 
@@ -80,9 +81,22 @@
           </form>
 
           <!-- Existing Tasks -->
+          <button class="filter-btn" data-filter="all">All</button>
+          <div class="task-filters">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="progress">
+              In Progress
+            </button>
+            <button class="filter-btn" data-filter="completed">
+              Completed
+            </button>
+          </div>
+          <input type="text" id="search-input" placeholder="Search tasks..." />
           <div id="task-list"></div>
         </section>
       </main>
     </div>
+    <script src="polish.js" data-panel="on"></script>
   </body>
 </html>
