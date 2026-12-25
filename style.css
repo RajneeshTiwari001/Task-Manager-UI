@@ -367,3 +367,15 @@ body {
   font-size: 14px;
   box-sizing: border-box;
 }
+.edit-btn {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background-color: #4f46e5;
+}

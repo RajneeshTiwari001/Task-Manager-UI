@@ -12,12 +12,15 @@ let pendingTasksEl = document.getElementById("pending-tasks");
 let progressTasksEl = document.getElementById("progress-tasks");
 let completedTasksEl = document.getElementById("completed-tasks");
 
+// Application State
 let savedTasks = localStorage.getItem("tasks");
 
 let tasks = [];
 let currentFilter = "all";
 let searchQuery = "";
+let editingTaskId = null;
 
+// Load Saved Tasks
 if (savedTasks) {
   tasks = JSON.parse(savedTasks);
 } else {
@@ -28,23 +31,24 @@ if (savedTasks) {
   ];
 }
 
-
+// Render Tasks
 function renderTasks() {
   taskList.innerHTML = "";
 
-
   let filteredTasks = tasks;
 
+  // Status Filtering
   if (currentFilter !== "all") {
     filteredTasks = tasks.filter((task) => {
       return task.status === currentFilter;
     });
   }
-filteredTasks = filteredTasks.filter((task) => {
-  return task.title.toLowerCase().includes(searchQuery);
-});
 
-  
+  // Live Search
+  filteredTasks = filteredTasks.filter((task) => {
+    return task.title.toLowerCase().includes(searchQuery);
+  });
+
   filteredTasks.forEach((task) => {
     let taskItem = document.createElement("div");
     taskItem.classList.add("task-item");
@@ -56,6 +60,7 @@ filteredTasks = filteredTasks.filter((task) => {
     let taskActions = document.createElement("div");
     taskActions.classList.add("task-actions");
 
+    // Status Badge
     let taskBadge = document.createElement("p");
     taskBadge.classList.add("status", task.status);
 
@@ -73,8 +78,22 @@ filteredTasks = filteredTasks.filter((task) => {
 
     taskActions.appendChild(taskBadge);
 
+    // Edit Button
+    let editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.type = "button";
+    editBtn.classList.add("edit-btn");
+
+    editBtn.addEventListener("click", () => {
+      editTask(task.id);
+    });
+
+    taskActions.appendChild(editBtn);
+
+    // Delete Button
     let deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
+    deleteBtn.type = "button";
     deleteBtn.classList.add("delete-btn");
 
     deleteBtn.addEventListener("click", () => {
@@ -83,52 +102,58 @@ filteredTasks = filteredTasks.filter((task) => {
 
     taskActions.appendChild(deleteBtn);
     taskItem.appendChild(taskActions);
-
     taskList.appendChild(taskItem);
   });
 
   updateStats();
 }
 
+// Update Dashboard Statistics
 function updateStats() {
   let total = tasks.length;
 
   let pendingTasks = tasks.filter((task) => {
     return task.status === "pending";
   });
-  let pending = pendingTasks.length;
 
   let progressTasks = tasks.filter((task) => {
     return task.status === "progress";
   });
-  let progress = progressTasks.length;
 
   let completedTasks = tasks.filter((task) => {
     return task.status === "completed";
   });
-  let completed = completedTasks.length;
 
   totalTasksEl.textContent = total;
-  pendingTasksEl.textContent = pending;
-  progressTasksEl.textContent = progress;
-  completedTasksEl.textContent = completed;
+  pendingTasksEl.textContent = pendingTasks.length;
+  progressTasksEl.textContent = progressTasks.length;
+  completedTasksEl.textContent = completedTasks.length;
 }
 
-
+// Delete Task
 function deleteTask(id) {
   tasks = tasks.filter((task) => {
     return task.id !== id;
   });
 
+  if (editingTaskId === id) {
+    resetForm();
+    form.classList.add("hidden");
+  }
+
   saveTasks();
   renderTasks();
 }
 
-
+// Toggle Task Status
 function toggleStatus(id) {
   let targetTask = tasks.find((task) => {
     return task.id === id;
   });
+
+  if (!targetTask) {
+    return;
+  }
 
   if (targetTask.status === "pending") {
     targetTask.status = "progress";
@@ -138,15 +163,46 @@ function toggleStatus(id) {
     targetTask.status = "pending";
   }
 
+  if (editingTaskId === id) {
+    taskStatus.value = targetTask.status;
+  }
+
   saveTasks();
   renderTasks();
 }
 
+// Edit Task
+function editTask(id) {
+  let targetTask = tasks.find((task) => {
+    return task.id === id;
+  });
 
+  if (!targetTask) {
+    return;
+  }
+
+  editingTaskId = targetTask.id;
+
+  input.value = targetTask.title;
+  taskStatus.value = targetTask.status;
+
+  form.classList.remove("hidden");
+  input.focus();
+}
+
+// Reset Form
+function resetForm() {
+  editingTaskId = null;
+  input.value = "";
+  taskStatus.value = "pending";
+}
+
+// Save Tasks to Local Storage
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+// Form Submission
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -158,29 +214,52 @@ form.addEventListener("submit", (event) => {
 
   let status = taskStatus.value;
 
-  let newTask = {
-    id: Date.now(),
-    title: taskText,
-    status: status,
-  };
+  // Create Mode
+  if (editingTaskId === null) {
+    let newTask = {
+      id: Date.now(),
+      title: taskText,
+      status: status,
+    };
 
-  tasks.push(newTask);
+    tasks.push(newTask);
+  }
+
+  // Edit Mode
+  else {
+    let targetTask = tasks.find((task) => {
+      return task.id === editingTaskId;
+    });
+
+    if (!targetTask) {
+      resetForm();
+      return;
+    }
+
+    targetTask.title = taskText;
+    targetTask.status = status;
+  }
 
   saveTasks();
+  resetForm();
   renderTasks();
-
-  input.value = "";
 });
 
-
+// Add Task Button
 addTaskButton.addEventListener("click", () => {
-  form.classList.toggle("hidden");
+  if (editingTaskId !== null) {
+    resetForm();
+    form.classList.remove("hidden");
+  } else {
+    resetForm();
+    form.classList.toggle("hidden");
+  }
 });
 
+// Filter Buttons
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     currentFilter = button.dataset.filter;
-
 
     filterButtons.forEach((btn) => {
       btn.classList.remove("active");
@@ -188,16 +267,15 @@ filterButtons.forEach((button) => {
 
     button.classList.add("active");
 
-    console.log(currentFilter);
-
     renderTasks();
   });
 });
+
+// Live Search
 searchInput.addEventListener("input", () => {
   searchQuery = searchInput.value.toLowerCase().trim();
-  console.log(searchQuery);
   renderTasks();
 });
 
-
+// Initial Rendering
 renderTasks();
