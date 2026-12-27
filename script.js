@@ -1,4 +1,4 @@
-
+// DOM Elements
 let form = document.getElementById("task-form");
 let input = document.getElementById("task-input");
 let taskList = document.getElementById("task-list");
@@ -11,6 +11,9 @@ let totalTasksEl = document.getElementById("total-tasks");
 let pendingTasksEl = document.getElementById("pending-tasks");
 let progressTasksEl = document.getElementById("progress-tasks");
 let completedTasksEl = document.getElementById("completed-tasks");
+
+let saveTaskButton = document.getElementById("save-task-btn");
+let cancelEditButton = document.getElementById("cancel-edit-btn");
 
 // Application State
 let savedTasks = localStorage.getItem("tasks");
@@ -52,11 +55,14 @@ function renderTasks() {
   filteredTasks.forEach((task) => {
     let taskItem = document.createElement("div");
     taskItem.classList.add("task-item");
+    taskItem.dataset.id = task.id;
 
+    // Task Title
     let taskTitle = document.createElement("h3");
     taskTitle.textContent = task.title;
     taskItem.appendChild(taskTitle);
 
+    // Task Actions
     let taskActions = document.createElement("div");
     taskActions.classList.add("task-actions");
 
@@ -72,10 +78,6 @@ function renderTasks() {
       taskBadge.textContent = "Completed";
     }
 
-    taskBadge.addEventListener("click", () => {
-      toggleStatus(task.id);
-    });
-
     taskActions.appendChild(taskBadge);
 
     // Edit Button
@@ -83,10 +85,6 @@ function renderTasks() {
     editBtn.textContent = "Edit";
     editBtn.type = "button";
     editBtn.classList.add("edit-btn");
-
-    editBtn.addEventListener("click", () => {
-      editTask(task.id);
-    });
 
     taskActions.appendChild(editBtn);
 
@@ -96,11 +94,8 @@ function renderTasks() {
     deleteBtn.type = "button";
     deleteBtn.classList.add("delete-btn");
 
-    deleteBtn.addEventListener("click", () => {
-      deleteTask(task.id);
-    });
-
     taskActions.appendChild(deleteBtn);
+
     taskItem.appendChild(taskActions);
     taskList.appendChild(taskItem);
   });
@@ -183,6 +178,9 @@ function editTask(id) {
 
   editingTaskId = targetTask.id;
 
+  saveTaskButton.textContent = "Update Task";
+  cancelEditButton.classList.remove("hidden");
+
   input.value = targetTask.title;
   taskStatus.value = targetTask.status;
 
@@ -195,6 +193,9 @@ function resetForm() {
   editingTaskId = null;
   input.value = "";
   taskStatus.value = "pending";
+
+  saveTaskButton.textContent = "Save Task";
+  cancelEditButton.classList.add("hidden");
 }
 
 // Save Tasks to Local Storage
@@ -256,6 +257,12 @@ addTaskButton.addEventListener("click", () => {
   }
 });
 
+// Cancel Edit Button
+cancelEditButton.addEventListener("click", () => {
+  resetForm();
+  form.classList.add("hidden");
+});
+
 // Filter Buttons
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -274,7 +281,27 @@ filterButtons.forEach((button) => {
 // Live Search
 searchInput.addEventListener("input", () => {
   searchQuery = searchInput.value.toLowerCase().trim();
+
   renderTasks();
+});
+
+// Event Delegation
+taskList.addEventListener("click", (event) => {
+  let taskItem = event.target.closest(".task-item");
+
+  if (!taskItem) {
+    return;
+  }
+
+  let id = Number(taskItem.dataset.id);
+
+  if (event.target.classList.contains("edit-btn")) {
+    editTask(id);
+  } else if (event.target.classList.contains("delete-btn")) {
+    deleteTask(id);
+  } else if (event.target.classList.contains("status")) {
+    toggleStatus(id);
+  }
 });
 
 // Initial Rendering
